@@ -1,0 +1,167 @@
+{% extends "base_public.html" %}
+{% block body %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass border-neon rgb-border text-xs font-black text-white mb-6 tracking-wider">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+      24/7 ULTRA KEEP-ALIVE ENGINE • FULL RGB CLOUD VPS
+    </div>
+
+    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight max-w-5xl mx-auto mb-6 text-white">
+      Host Any Bot &amp; Code 24/7 on <span class="rgb-text">{{ config.site_header }}</span>
+    </h1>
+
+    <p class="text-slate-200 font-semibold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-9">
+      Private isolated cloud dashboards for <span class="mono font-black text-neon">.py</span>,
+      <span class="mono font-black text-cyan-300">.js</span>, <span class="mono font-black text-amber-300">.sh</span>,
+      <span class="mono font-black text-pink-300">.json/.txt</span> &amp; <span class="mono font-black text-emerald-300">.zip</span> projects with
+      <b>1-Click ZIP Auto-Extract &amp; Auto-Main Detection</b>, live terminal, and non-stop auto-restart!
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-14">
+      <a href="/pricing" class="btn-neon px-7 py-4 rounded-xl text-sm sm:text-base flex items-center gap-2">
+        <i class="fas fa-bolt"></i> View VPS Plans ({{ pricing.currency_code }})
+      </a>
+      <a href="/redeem" class="btn-rgb-zip px-7 py-4 rounded-xl text-sm sm:text-base flex items-center gap-2">
+        <i class="fas fa-ticket-alt"></i> Redeem Code
+      </a>
+      <a href="/login" class="glass hover:bg-white/15 px-7 py-4 rounded-xl text-sm sm:text-base font-black text-white border-neon flex items-center gap-2 transition">
+        <i class="fas fa-sign-in-alt text-neon"></i> Customer Login
+      </a>
+    </div>
+
+    <!-- Live Platform Metrics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+      <div class="glass rounded-2xl p-5 glossy-lift border-neon">
+        <div class="text-3xl sm:text-4xl font-black rgb-text">99.9%</div>
+        <div class="text-xs font-extrabold text-slate-300 mt-1 uppercase tracking-wider">24/7 Keep-Alive</div>
+      </div>
+      <div class="glass rounded-2xl p-5 glossy-lift">
+        <div class="text-3xl sm:text-4xl font-black text-white">250 MB</div>
+        <div class="text-xs font-extrabold text-slate-300 mt-1 uppercase tracking-wider">Smart ZIP Auto-Catch</div>
+      </div>
+      <div class="glass rounded-2xl p-5 glossy-lift">
+        <div class="text-3xl sm:text-4xl font-black text-cyan-300">100%</div>
+        <div class="text-xs font-extrabold text-slate-300 mt-1 uppercase tracking-wider">Private Isolation</div>
+      </div>
+      <div class="glass rounded-2xl p-5 glossy-lift">
+        <div class="text-3xl sm:text-4xl font-black text-emerald-300">Instant</div>
+        <div class="text-xs font-extrabold text-slate-300 mt-1 uppercase tracking-wider">Redeem &amp; Auto-Login</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="text-center mb-10">
+    <h2 class="text-3xl sm:text-4xl font-black text-white">Built for <span class="rgb-text">Pro Developers &amp; Bot Owners</span></h2>
+    <p class="text-slate-300 font-semibold text-sm mt-2">Telegram bots, Free Fire APIs, Discord bots, Flask/FastAPI servers, Node.js apps &amp; automation scripts.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xl mb-4">
+        <i class="fas fa-file-archive"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">Smart ZIP Auto-Extract &amp; Catch</h3>
+      <p class="text-sm font-medium text-slate-300">Upload any project .zip — XENON automatically unzips it, detects <span class="mono text-neon">main.py</span> / <span class="mono text-neon">bot.py</span>, and installs <span class="mono text-cyan-300">requirements.txt</span>.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 text-xl mb-4">
+        <i class="fas fa-terminal"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">Interactive Live Console</h3>
+      <p class="text-sm font-medium text-slate-300">Real-time stdout/stderr log streaming, stdin command input directly to running bots, and 1-click log copy.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xl mb-4">
+        <i class="fas fa-code"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">Universal File Manager &amp; Editor</h3>
+      <p class="text-sm font-medium text-slate-300">Upload ANY file (.py, .txt, .json, .env, .db, .zip) glitch-free on Android &amp; PC, edit code in-browser, and download ZIP backups.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl mb-4">
+        <i class="fas fa-cubes"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">One-Click pip &amp; npm Modules</h3>
+      <p class="text-sm font-medium text-slate-300">Install any Python or Node.js package or click 1-button <span class="mono text-amber-300">requirements.txt</span> installer with live progress logs.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-pink-300 text-xl mb-4">
+        <i class="fas fa-sync-alt"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">24/7 Keep-Alive &amp; Auto-Restart</h3>
+      <p class="text-sm font-medium text-slate-300">15-second crash watchdog + 4-minute Render/Railway self-ping heartbeat keeps every bot online around the clock.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 card-hover">
+      <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 text-xl mb-4">
+        <i class="fab fa-telegram-plane"></i>
+      </div>
+      <h3 class="font-black text-white text-lg mb-2">1-Click Telegram Bot Hosting</h3>
+      <p class="text-sm font-medium text-slate-300">Paste your BotFather token for instant launch, or upload your custom Telebot / Aiogram / Pyrogram / Telethon project ZIP.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Plans Section -->
+<section id="pricing" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="text-center mb-12">
+    <span class="text-xs font-black uppercase tracking-widest text-neon">TRANSPARENT {{ pricing.currency_code }} PRICING</span>
+    <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">Choose Your <span class="rgb-text">VPS Plan</span></h2>
+    <p class="text-slate-300 font-semibold text-sm mt-2">Pay via bKash or Telegram and get instant dashboard access or a Redeem Code.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for p in pricing.plans %}
+    <div class="glass rounded-2xl p-6 flex flex-col justify-between card-hover relative {% if p.popular %}border-2 border-neon rgb-border shadow-2xl{% endif %}">
+      {% if p.badge %}
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+        <span class="px-3.5 py-1 rounded-full text-[10px] font-black tracking-wider uppercase {% if p.popular %}btn-neon{% else %}bg-slate-900 text-white border border-white/20{% endif %}">
+          {{ p.badge }}
+        </span>
+      </div>
+      {% endif %}
+
+      <div class="pt-3">
+        <h3 class="text-xl font-black text-white text-center">{{ p.name }}</h3>
+        <div class="text-center my-5">
+          <span class="text-4xl font-black rgb-text">{{ pricing.currency }}{{ p.price }}</span>
+          <span class="text-xs font-bold text-slate-300 block mt-1">{{ p.duration }} • Up to {{ p.max_servers if p.max_servers > 0 else 'Unlimited' }} Server(s)</span>
+        </div>
+
+        <ul class="space-y-2.5 text-xs sm:text-sm font-semibold text-slate-200 border-t border-white/10 pt-4 mb-6">
+          {% for feat in p.features.split(',') %}
+          {% if feat.strip() %}
+          <li class="flex items-start gap-2">
+            <i class="fas fa-check-circle text-neon mt-0.5 shrink-0"></i>
+            <span>{{ feat.strip() }}</span>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <button onclick='openBuyModal({{ p.name|tojson }}, {{ p.price|tojson }}, {{ p.duration|tojson }})'
+              class="w-full py-3.5 rounded-xl text-sm font-black transition {% if p.popular %}btn-neon{% else %}bg-white/10 hover:bg-white/20 text-white border border-white/15{% endif %}">
+        <i class="fas fa-shopping-bag mr-1.5"></i> Order Now
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Redeem CTA Banner -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="glass rounded-3xl p-8 sm:p-10 border-neon rgb-border text-center relative overflow-hidden">
+    <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">Have a <span class="rgb-text">XENON Redeem Code</span>?</h3>
+    <p class="text-slate-200 font-semibold text-sm max-w-xl mx-auto mb-6">
+      Activate your private VPS dashboard in 10 seconds with your own custom username &amp; password—no waiting required.
+    </p>
+    <a href="/redeem" class="btn-rgb-zip inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-black">
+      <i class="fas fa-ticket-alt"></i> Activate Redeem Code Now
+    </a>
+  </div>
+</section>
+{% endblock %}
