@@ -1,0 +1,262 @@
+/* =====================================================================
+   XENON HOSTING VPS — ULTRA PRO FULL FLASH RGB + MATRIX + GLOSSY FX
+   ===================================================================== */
+:root {
+  --rgb-now: #00ff88;
+  --rgb-grad: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00ff88, #00e5ff, #7c3aed, #ff00cc, #ff0055);
+}
+
+/* Full-width Top Flashing RGB Laser Beam */
+.xenon-rgb-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 9999;
+  background: var(--rgb-grad);
+  background-size: 300% 100%;
+  animation: xenonRgbSlide 2.6s linear infinite;
+  box-shadow: 0 0 14px var(--rgb-now), 0 0 28px rgba(0, 229, 255, 0.55);
+  pointer-events: none;
+}
+
+/* Matrix Rain Canvas */
+#xenon-matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  transition: opacity 0.35s ease;
+}
+body.fx-matrix-off #xenon-matrix-canvas {
+  opacity: 0 !important;
+}
+
+/* Keep main layers crisp above matrix canvas */
+nav, aside, header, main, footer, .main-shell, .login-container {
+  position: relative;
+  z-index: 2;
+}
+aside.sidebar { position: fixed; z-index: 60; }
+header.sticky, nav.sticky { position: sticky; z-index: 45; }
+
+/* Full Flash RGB Keyframes */
+@keyframes xenonRgbSlide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes xenonRgbBorder {
+  0%   { border-color: #ff0066; box-shadow: 0 0 18px rgba(255,0,102,0.38), inset 0 1px 0 rgba(255,255,255,0.22); }
+  20%  { border-color: #ffaa00; box-shadow: 0 0 18px rgba(255,170,0,0.38), inset 0 1px 0 rgba(255,255,255,0.22); }
+  40%  { border-color: #00ff88; box-shadow: 0 0 20px rgba(0,255,136,0.42), inset 0 1px 0 rgba(255,255,255,0.22); }
+  60%  { border-color: #00e5ff; box-shadow: 0 0 20px rgba(0,229,255,0.42), inset 0 1px 0 rgba(255,255,255,0.22); }
+  80%  { border-color: #a855f7; box-shadow: 0 0 20px rgba(168,85,247,0.42), inset 0 1px 0 rgba(255,255,255,0.22); }
+  100% { border-color: #ff0066; box-shadow: 0 0 18px rgba(255,0,102,0.38), inset 0 1px 0 rgba(255,255,255,0.22); }
+}
+
+@keyframes xenonFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes xenonShine {
+  0% { left: -120%; }
+  100% { left: 140%; }
+}
+
+@keyframes xenonEq {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+@keyframes xenonFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bold Glossy Glassmorphism */
+.glass {
+  background: linear-gradient(155deg, rgba(18, 25, 52, 0.84), rgba(7, 11, 26, 0.88)) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.rgb-border,
+body:not(.fx-rgb-off) .border-neon {
+  border-width: 1.5px !important;
+  animation: xenonRgbBorder 4.5s linear infinite !important;
+}
+
+body.fx-rgb-off .xenon-rgb-beam {
+  opacity: 0.25;
+  animation: none !important;
+}
+body.fx-rgb-off .rgb-border,
+body.fx-rgb-off .border-neon {
+  animation: none !important;
+}
+
+/* Bold RGB Gradient Text */
+.rgb-text {
+  background: var(--rgb-grad);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: xenonRgbSlide 3.2s linear infinite;
+  font-weight: 900 !important;
+}
+
+/* Glossy Neon & RGB Buttons with Shine Sweep */
+.btn-neon, .btn-rgb-zip {
+  position: relative;
+  overflow: hidden;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+  text-transform: none;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+
+.btn-neon::after, .btn-rgb-zip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.42), transparent);
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+.btn-neon:hover::after, .btn-rgb-zip:hover::after {
+  animation: xenonShine 0.75s ease forwards;
+}
+
+.btn-rgb-zip {
+  background: linear-gradient(135deg, #ff0077, #7c3aed, #00d4ff, #00ff88);
+  background-size: 260% 260%;
+  animation: xenonRgbSlide 3.5s ease infinite;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 26px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+.btn-rgb-zip:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 34px rgba(0, 212, 255, 0.55), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+
+/* Bold Glossy Cards */
+.glossy-lift {
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.glossy-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.22);
+}
+
+/* Bold Typography Boost */
+h1, h2, h3, h4 {
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+/* Drag & Drop Active Highlight */
+.dropzone-active {
+  border-color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.1) !important;
+  box-shadow: 0 0 28px rgba(0, 255, 136, 0.35) !important;
+}
+
+/* Floating RGB Music + FX Control Dock */
+.xenon-fx-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(6, 10, 24, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(0, 255, 136, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 229, 255, 0.28);
+  animation: xenonRgbBorder 4.5s linear infinite;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.xenon-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.xenon-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+.xenon-dock-btn.music-on {
+  background: linear-gradient(135deg, #00ff88, #00d4ff);
+  color: #030712;
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.55);
+}
+.xenon-dock-btn.fx-active {
+  border-color: rgba(0, 229, 255, 0.5);
+  color: #7dd3fc;
+}
+
+.xenon-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.xenon-eq span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s;
+}
+.xenon-dock-btn.music-on .xenon-eq span:nth-child(1) { animation: xenonEq 0.55s ease-in-out infinite; }
+.xenon-dock-btn.music-on .xenon-eq span:nth-child(2) { animation: xenonEq 0.42s ease-in-out 0.15s infinite; }
+.xenon-dock-btn.music-on .xenon-eq span:nth-child(3) { animation: xenonEq 0.62s ease-in-out 0.3s infinite; }
+
+.xenon-vol-slider {
+  width: 58px;
+  accent-color: #00ff88;
+  cursor: pointer;
+  height: 4px;
+}
+@media (max-width: 640px) {
+  .xenon-fx-dock {
+    bottom: 10px;
+    left: 10px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .xenon-vol-slider { display: none; }
+  .xenon-dock-btn { padding: 5px 9px; font-size: 10px; }
+}
