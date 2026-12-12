@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: xenon-hosting-vps-ultra
+    env: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers=1 --threads=12 --timeout=180 --graceful-timeout=30
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DEBUG
+        value: "False"
+      - key: PORT
+        value: "8080"
